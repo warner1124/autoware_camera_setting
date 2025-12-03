@@ -1,0 +1,44 @@
+<launch>
+  <arg name="launch_driver" default="true"/>
+  <arg name="camera_type" default="camera0"/>
+
+
+    <!-- <push-ros-namespace namespace="camera"/> -->
+      <!-- <push-ros-namespace namespace="traffic_light"/> -->
+
+      <!-- Camera driver -->
+      <include file="$(find-pkg-share v4l2_camera)/launch/v4l2_camera.launch.py">
+        <arg name="image_topic" value="image_rect_color"/>
+        <arg name="camera_name" value="camera0"/>
+        <arg name="use_v4l2_buffer_timestamps" value="true"/>
+        <arg name="v4l2_camera_namespace" value="/sensing/camera"/>
+        <arg name="hardware_id" value="camera0"/>
+        <arg name="time_per_frame" value="[1, 30]"/>
+        <arg name="v4l2_camera_param_path" value="/home/chen/autoware/v4l2_c1_video0.param.yaml"/>
+        <arg name="rate_diagnostics_param_path" value="/home/chen/autoware/rate_diagnostics.param.yaml"/>
+        <arg name="camera_info_url" value="file:///home/chen/.ros/camera_info/tieriv_c1_camera.yaml"/>
+      </include>
+      
+      <!-- Image proc -->
+      <!-- <node pkg="image_proc" exec="image_proc" name="image_proc_node" output="screen" namespace="/sensing/camera/camera0">
+        <param name="approximate_sync" value="true"/>
+        <remap from="image" to="image_raw"/>
+        <remap from="image_rect" to="image_rect_color"/>
+      </node> -->
+
+      <!-- Camera driver -->
+      <include file="$(find-pkg-share v4l2_camera)/launch/v4l2_camera.launch.py">
+        <arg name="image_topic" value="image_raw"/>
+        <arg name="camera_name" value="camera6"/>
+        <arg name="use_v4l2_buffer_timestamps" value="true"/>
+        <arg name="v4l2_camera_namespace" value="/sensing/camera"/>
+        <arg name="hardware_id" value="camera6"/>
+        <arg name="v4l2_camera_param_path" value="/home/chen/autoware/v4l2_c2_video1.param.yaml"/>
+        <arg name="rate_diagnostics_param_path" value="/home/chen/autoware/rate_diagnostics.param.yaml"/>
+        <arg name="camera_info_url" value="file:///home/chen/.ros/camera_info/tieriv_c2_camera.yaml"/>
+      </include>
+  
+  
+
+
+</launch>

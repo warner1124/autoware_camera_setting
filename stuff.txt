@@ -1,0 +1,12 @@
+C1 C2 camera driver
+https://github.com/tier4/ros2_v4l2_camera
+
+sudo apt update
+sudo apt install ros-humble-image-proc
+
+build or install
+rosdep install -y --from-paths `colcon list --packages-up-to sensor_calibration_tools -p` --ignore-src
+colcon build --packages-select rois_csv_logger
+
+Intrinsic calibration tool
+https://github.com/tier4/CalibrationTools
